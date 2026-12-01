@@ -1,0 +1,18 @@
+# kubectl apply -k deploy/k8s
+# Create the secret first (see secret.example.yaml), and build/push the image or load it into your cluster
+# (e.g. `kind load docker-image ran-insight:local`).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: ran-insight
+resources:
+  - namespace.yaml
+  - config.yaml
+  - postgres.yaml
+  - kafka.yaml
+  - simulator.yaml
+  - ingest.yaml
+  - api.yaml
+images:
+  - name: ran-insight
+    newName: ran-insight
+    newTag: local

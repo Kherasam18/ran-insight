@@ -1,0 +1,15 @@
+# build output
+bin/
+web/dist/
+web/node_modules/
+*.tsbuildinfo
+
+# local config and secrets
+.env
+deploy/k8s/secret.yaml
+
+# logs and editor files
+*.log
+.vscode/
+.idea/
+.DS_Store

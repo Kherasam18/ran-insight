@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ingest
+spec:
+  # Scales up to the topic's partition count (6). Samples are keyed by cell, so each cell is always
+  # scored by the same replica and its detector state stays consistent.
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ingest
+  template:
+    metadata:
+      labels:
+        app: ingest
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "9091"
+    spec:
+      containers:
+        - name: ingest
+          image: ran-insight
+          args: ["ingest"]
+          envFrom:
+            - configMapRef:
+                name: ran-insight-config
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: ran-insight-secrets
+                  key: DATABASE_URL
+          ports:
+            - name: metrics
+              containerPort: 9091
+          livenessProbe:
+            httpGet: { path: /healthz, port: metrics }
+            periodSeconds: 10
+          resources:
+            requests: { cpu: 200m, memory: 128Mi }
+            limits: { memory: 256Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true

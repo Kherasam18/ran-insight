@@ -1,0 +1,13 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: ran-insight-api
+    static_configs:
+      - targets: ["api:8080"]
+  - job_name: ran-insight-ingest
+    static_configs:
+      - targets: ["ingest:9091"]
+  - job_name: ran-insight-simulator
+    static_configs:
+      - targets: ["simulator:9091"]

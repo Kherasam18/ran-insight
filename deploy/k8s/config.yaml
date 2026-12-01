@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ran-insight-config
+data:
+  KAFKA_BROKERS: kafka:9092
+  KAFKA_TOPIC: ran.kpi.samples
+  KAFKA_GROUP: ran-insight-ingest
+  CELLS: "500"
+  TICK: 1s
+  RETENTION: 6h
+  LLM_MODEL: claude-opus-5-5
+  LLM_EFFORT: medium
+  EMBED_MODEL: voyage-3.5
